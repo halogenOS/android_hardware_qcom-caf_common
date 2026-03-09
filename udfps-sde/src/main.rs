@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: The halogenOS Project
 // SPDX-License-Identifier: Apache-2.0
 
-//! UDFPS extension HAL of the Nothing phones. It moves the touched fingerprint icon into the
-//! layer range read by the display driver as a pressed fingerprint sensor.
+//! UDFPS extension HAL for Qualcomm SDE display drivers with the pressed-layer patch. It moves the
+//! touched fingerprint icon into the layer range read by the display driver as a pressed
+//! fingerprint sensor.
 
 #![forbid(unsafe_code)]
 #![deny(clippy::all, clippy::pedantic, unused_results, clippy::let_underscore_must_use)]
@@ -20,7 +21,7 @@ use log::{error, LevelFilter};
 
 use crate::extension::UdfpsExtension;
 
-const LOG_TAG: &str = "custom.hardware.biometrics.fingerprint.udfps-service.nothing";
+const LOG_TAG: &str = "custom.hardware.biometrics.fingerprint.udfps-service.sde";
 
 fn main() -> ExitCode {
     android_logger::init_once(

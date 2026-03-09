@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+/vendor/bin/hw/custom\.hardware\.biometrics\.fingerprint\.udfps-service\.sde      u:object_r:hal_custom_hardware_biometrics_fingerprint_udfps_default_exec:s0

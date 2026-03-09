@@ -1,0 +1,4 @@
+service custom.hardware.biometrics.fingerprint.udfps-sde /vendor/bin/hw/custom.hardware.biometrics.fingerprint.udfps-service.sde
+    class hal
+    user system
+    group system

@@ -1,0 +1,42 @@
+//
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["hardware_qcom-caf_common_udfps-sde_license"],
+}
+
+license {
+    name: "hardware_qcom-caf_common_udfps-sde_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: [":Apache-2.0-License-Text"],
+}
+
+rust_binary {
+    name: "custom.hardware.biometrics.fingerprint.udfps-service.sde",
+    vintf_fragments: ["custom.hardware.biometrics.fingerprint.udfps-service.sde.xml"],
+    init_rc: ["custom.hardware.biometrics.fingerprint.udfps-service.sde.rc"],
+    relative_install_path: "hw",
+    vendor: true,
+    crate_root: "src/main.rs",
+    srcs: ["src/*.rs"],
+    rustlibs: [
+        "custom.hardware.biometrics.fingerprint.udfps-V1-rust",
+        "libandroid_logger",
+        "libbinder_rs",
+        "liblog_rust",
+        "libsde_drm_pressed_layer_bindgen",
+    ],
+}
+
+rust_bindgen {
+    name: "libsde_drm_pressed_layer_bindgen",
+    crate_name: "sde_drm",
+    source_stem: "bindings",
+    wrapper_src: "sde_drm.h",
+    header_libs: ["generated_kernel_headers"],
+    bindgen_flags: ["--allowlist-var=FOD_PRESSED_LAYER_ZORDER"],
+    vendor: true,
+}
