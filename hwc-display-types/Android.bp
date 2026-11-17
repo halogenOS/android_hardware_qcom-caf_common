@@ -1,0 +1,16 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_headers {
+    name: "qti_hwc_display_types_headers",
+    vendor_available: true,
+    export_include_dirs: ["include"],
+    header_libs: ["libhardware_headers"],
+    export_header_lib_headers: ["libhardware_headers"],
+}
+
+cc_defaults {
+    name: "qti_hwc_display_types_defaults",
+    header_libs: ["qti_hwc_display_types_headers"],
+    cflags: ["-include hwc_display_types.h"],
+}
